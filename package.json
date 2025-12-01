@@ -1,0 +1,94 @@
+{
+  "name": "baosky-plugin-demo",
+  "displayName": "Baosky plugin demo",
+  "description": "Plugin API samples",
+  "publisher": "ES",
+  "license": "MIT",
+  "version": "0.0.1",
+  "engines": {
+    "baosky": "^1.0.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ES.baosky-plugin-sample.triggerAPI1",
+        "title": "触发API1(api)"
+      },
+      {
+        "command": "ES.baosky-plugin-sample.triggerAPI2",
+        "title": "触发API2(command-可触发)"
+      },
+      {
+        "command": "ES.baosky-plugin-sample.triggerAPI3",
+        "title": "触发API3(command)"
+      },
+      {
+        "command": "ES.baosky-plugin-sample.checkPluginUpdates",
+        "title": "检查插件更新"
+      },
+      {
+        "command": "ES.baosky-plugin-sample.openMyReadme",
+        "title": "打开我的README文件"
+      }
+    ],
+    "menus": {
+      "menubar/plugin": [
+        {
+          "command": "ES.baosky-plugin-sample.triggerAPI1"
+        },
+        {
+          "command": "ES.baosky-plugin-sample.triggerAPI2"
+        },
+        {
+          "command": "ES.baosky-plugin-sample.triggerAPI3"
+        },
+        {
+          "command": "ES.baosky-plugin-sample.checkPluginUpdates"
+        },
+        {
+          "command": "ES.baosky-plugin-sample.openMyReadme"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "ES.baosky-plugin-sample.openMyReadme"
+        }
+      ]
+    },
+    "usermanual": [
+      {
+        "path": "HELPDOC.md",
+        "title": "文档1"
+      },
+      {
+        "path": "HELPDOC1.md",
+        "title": "文档2"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "lint": "eslint",
+    "watch": "tsc -watch -p ./",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@baosky/plugin": "alpha",
+    "typescript": "5.7.3",
+    "@baosky/plugin-cli": "alpha",
+    "@eslint/js": "^9.13.0",
+    "@stylistic/eslint-plugin": "^2.9.0",
+    "@types/node": "^22",
+    "@types/vscode": "^1.100.0",
+    "eslint": "^9.13.0",
+    "typescript-eslint": "^8.26.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@baosky/plugin",
+  "version": "1.0.250201",
+  "types": "./src/baosky.d.ts",
+  "dependencies": {
+    "@theia/plugin": "alpha"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest-html-reporters": "^3.1.4",
+    "jest-sonar": "^0.2.16",
+    "@types/jest": "^29.5.0",
+    "@types/sinon": "^10.0.14",
+    "@types/object-hash": "3.0.0",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^29.5.0",
+    "jest-environment-jsdom": "^29.5.0",
+    "jest-junit": "^15.0.0",
+    "sinon": "^15.0.4",
+    "ts-jest": "^29.0.5",
+    "ts-node": "^10.9.1",
+    "typescript": "5.7.3",
+    "@types/vscode-notebook-renderer": "^1.0.0",
+    "@types/decompress": "^4.2.2",
+    "@types/lodash.clonedeep": "^4.5.3",
+    "@types/ps-tree": "^1.1.0"
+  }
+}
