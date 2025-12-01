@@ -1,0 +1,25 @@
+{
+  "pluginId": "test-plugin",
+  "pluginVersion": "1.0.0",
+  "usedApis": [
+    {
+      "apiName": "workspace",
+      "usageType": "call",
+      "memberPath": [
+        "getConfiguration"
+      ],
+      "fullPath": [
+        "workspace",
+        "getConfiguration"
+      ],
+      "parameterCount": 0,
+      "locations": [
+        {
+          "file": "src/extension.ts",
+          "line": 42
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2025-12-01T12:52:45.346Z"
+}

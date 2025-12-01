@@ -46,7 +46,11 @@ export module '@baosky/plugin' {
 
     export class Disposable {
 
-        constructor(func: () => void);
+        /**
+         * @param func Dispose function
+         * @param name Optional name for debugging (V3: new optional parameter, backward compatible)
+         */
+        constructor(func: () => void, name?: string);
         /**
          * Dispose this object.
          */
@@ -151,8 +155,9 @@ export module '@baosky/plugin' {
         /**
          * @param line A zero-based line value.
          * @param character A zero-based character value.
+         * @param affinity Optional position affinity (V3: new optional parameter, backward compatible)
          */
-        constructor(line: number, character: number);
+        constructor(line: number, character: number, affinity?: 'left' | 'right');
 
         /**
          * Check if this position is before `other`.
@@ -1370,7 +1375,7 @@ export module '@baosky/plugin' {
          * Create an URI from a file system path. The {@link Uri.scheme scheme}
          * will be `file`.
          *
-         * @param path A file system or UNC path.
+         * @param path A file system or UNC path (V3: backward compatible - string still supported).
          * @return A new Uri instance.
          */
         static file(path: string): Uri;
@@ -2570,8 +2575,13 @@ export module '@baosky/plugin' {
          * Register the given command and handler if present.
          *
          * Throw if a command is already registered for the given command identifier.
+         *
+         * @param command - Command description or command id
+         * @param handler - Command handler function
+         * @param thisArg - The `this` context used when invoking the handler function
+         * @param options - Registration options (V3: new optional parameter, backward compatible)
          */
-        export function registerCommand(command: CommandDescription | string, handler?: (...args: any[]) => any, thisArg?: any): Disposable;
+        export function registerCommand(command: CommandDescription | string, handler?: (...args: any[]) => any, thisArg?: any, options?: { enablement?: string }): Disposable;
 
         /**
          * Register the given handler for the given command identifier.
@@ -5713,7 +5723,7 @@ export module '@baosky/plugin' {
          *
          * @param message a message to show.
          * @param items A set of items that will be rendered as actions in the message.
-         * @return A promise that resolves to the selected item or `undefined` when being dismissed.
+         * @return A promise that resolves to the selected item or undefined (V3: keeps backward compatibility).
          */
         export function showInformationMessage<T extends string>(message: string, ...items: T[]): Thenable<T | undefined>;
 
@@ -8099,11 +8109,12 @@ export module '@baosky/plugin' {
          *
          * When a scope is provided configuration confined to that scope is returned. Scope can be a resource or a language identifier or both.
          *
-         * @param section A dot-separated identifier.
+         * @param section A dot-separated identifier (V3: still optional for backward compatibility).
          * @param scope A scope for which the configuration is asked for.
+         * @param includeDefaults Whether to include default values (V3: new optional parameter).
          * @return The full configuration or a subset.
          */
-        export function getConfiguration(section?: string, scope?: ConfigurationScope | null): WorkspaceConfiguration;
+        export function getConfiguration(section?: string, scope?: ConfigurationScope | null, includeDefaults?: boolean): WorkspaceConfiguration;
 
         /**
          * An event that is emitted when the {@link WorkspaceConfiguration configuration} changed.

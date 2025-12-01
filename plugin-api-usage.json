@@ -1,0 +1,236 @@
+{
+  "pluginId": "baosky-plugin-demo",
+  "pluginVersion": "0.0.1",
+  "usedApis": [
+    {
+      "apiName": "system",
+      "usageType": "call",
+      "memberPath": [
+        "onEvent"
+      ],
+      "fullPath": [
+        "system",
+        "onEvent"
+      ],
+      "parameterCount": 2,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/b.js",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "apiName": "system",
+      "usageType": "property",
+      "memberPath": [
+        "eventId",
+        "Browser",
+        "Disconnect"
+      ],
+      "fullPath": [
+        "system",
+        "eventId",
+        "Browser",
+        "Disconnect"
+      ],
+      "usageCount": 2,
+      "locations": [
+        {
+          "file": "src/b.js",
+          "line": 5
+        },
+        {
+          "file": "src/test-plugin.js",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "apiName": "commands",
+      "usageType": "call",
+      "memberPath": [
+        "registerCommand"
+      ],
+      "fullPath": [
+        "commands",
+        "registerCommand"
+      ],
+      "parameterCount": 2,
+      "usageCount": 3,
+      "locations": [
+        {
+          "file": "src/test-plugin.js",
+          "line": 17
+        },
+        {
+          "file": "src/test-plugin.js",
+          "line": 66
+        },
+        {
+          "file": "src/test-plugin.js",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "apiName": "window",
+      "usageType": "call",
+      "memberPath": [
+        "showInformationMessage"
+      ],
+      "fullPath": [
+        "window",
+        "showInformationMessage"
+      ],
+      "parameterCount": 1,
+      "usageCount": 4,
+      "locations": [
+        {
+          "file": "src/test-plugin.js",
+          "line": 19
+        },
+        {
+          "file": "src/test-plugin.js",
+          "line": 61
+        },
+        {
+          "file": "src/test-plugin.js",
+          "line": 70
+        },
+        {
+          "file": "src/test-plugin.js",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "apiName": "Uri",
+      "usageType": "call",
+      "memberPath": [
+        "file"
+      ],
+      "fullPath": [
+        "Uri",
+        "file"
+      ],
+      "parameterCount": 1,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/test-plugin.js",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "apiName": "workspace",
+      "usageType": "call",
+      "memberPath": [
+        "getConfiguration"
+      ],
+      "fullPath": [
+        "workspace",
+        "getConfiguration"
+      ],
+      "parameterCount": 1,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/test-plugin.js",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "apiName": "Disposable",
+      "usageType": "construct",
+      "memberPath": [],
+      "fullPath": [
+        "Disposable"
+      ],
+      "parameterCount": 1,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/test-plugin.js",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "apiName": "Position",
+      "usageType": "construct",
+      "memberPath": [],
+      "fullPath": [
+        "Position"
+      ],
+      "parameterCount": 2,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/test-plugin.js",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "apiName": "window",
+      "usageType": "property",
+      "memberPath": [
+        "activeTextEditor"
+      ],
+      "fullPath": [
+        "window",
+        "activeTextEditor"
+      ],
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/test-plugin.js",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "apiName": "window",
+      "usageType": "call",
+      "memberPath": [
+        "showWarningMessage"
+      ],
+      "fullPath": [
+        "window",
+        "showWarningMessage"
+      ],
+      "parameterCount": 1,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/test-plugin.js",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "apiName": "window",
+      "usageType": "call",
+      "memberPath": [
+        "showErrorMessage"
+      ],
+      "fullPath": [
+        "window",
+        "showErrorMessage"
+      ],
+      "parameterCount": 1,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/test-plugin.js",
+          "line": 46
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2025-12-01T12:26:46.487Z"
+}

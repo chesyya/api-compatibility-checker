@@ -7,7 +7,7 @@
  * 3. 比较签名，检查兼容性
  */
 
-import { Project, SourceFile, Node, SyntaxKind } from 'ts-morph';
+import { Project, Node } from 'ts-morph';
 import * as path from 'path';
 import * as fs from 'fs';
 
@@ -51,6 +51,7 @@ export interface ApiDefinition {
     name: string;
     kind: 'function' | 'class' | 'interface' | 'enum' | 'namespace' | 'type' | 'variable';
     signature?: FunctionSignature;
+    signatures?: FunctionSignature[]; // 支持函数重载
     properties?: Record<string, PropertyInfo>;
     methods?: Record<string, FunctionSignature[]>; // 支持重载
     constructors?: FunctionSignature[];
@@ -210,7 +211,7 @@ export class IdeApiDeclarationGenerator {
     });
 
     for (const sourceFile of srcFiles) {
-        // 1) 处理 module / namespace 声明（例如: declare module '@baosky/plugin' { ... }）
+        // 1) 处理 module / namespace 声明（例如: declare module '@baosky/plugin' { ... } 或 export module '@baosky/plugin' { ... }）
         const modules = sourceFile.getModules();
         for (const mod of modules) {
             const modName = mod.getName().replace(/['"]/g, '');
@@ -218,33 +219,7 @@ export class IdeApiDeclarationGenerator {
             if (modName === '@baosky/plugin' || modName === '@theia/plugin' || modName === 'baosky' /* 宽松匹配 */) {
                 const body = mod.getBody();
                 if (Node.isModuleBlock(body)) {
-                    for (const stmt of body.getStatements()) {
-                        // 只提取可导出的声明（函数/类/interface/enum/type/variable/module）
-                        let apiName: string | undefined;
-                        let declaration: Node | undefined;
-
-                        if (Node.isVariableStatement(stmt)) {
-                            const decl = stmt.getDeclarations()[0];
-                            apiName = decl?.getName();
-                            declaration = decl;
-                        } else if (Node.isFunctionDeclaration(stmt) ||
-                                   Node.isClassDeclaration(stmt) ||
-                                   Node.isInterfaceDeclaration(stmt) ||
-                                   Node.isEnumDeclaration(stmt) ||
-                                   Node.isTypeAliasDeclaration(stmt) ||
-                                   Node.isModuleDeclaration(stmt)) {
-                            apiName = (stmt as any).getName && (stmt as any).getName();
-                            declaration = stmt;
-                        }
-
-                        if (apiName && declaration) {
-                            const apiDef = this.extractApiDefinition(apiName, declaration);
-                            if (apiDef) {
-                                // 合并: 若已存在则覆盖/合并字段（取决于 extractApiDefinition 的细节）
-                                apis[apiName] = { ...(apis[apiName] || {}), ...apiDef };
-                            }
-                        }
-                    }
+                    this.extractFromModuleBlock(body, apis);
                 }
             }
         }
@@ -253,6 +228,19 @@ export class IdeApiDeclarationGenerator {
         const exported = sourceFile.getExportedDeclarations();
         for (const [name, decls] of exported) {
             for (const decl of decls) {
+                // 跳过已经处理过的 module 声明
+                if (Node.isModuleDeclaration(decl)) {
+                    const modName = decl.getName().replace(/['"]/g, '');
+                    if (modName === '@baosky/plugin' || modName === '@theia/plugin' || modName === 'baosky') {
+                        // 这是目标模块，递归处理其内容
+                        const body = decl.getBody();
+                        if (Node.isModuleBlock(body)) {
+                            this.extractFromModuleBlock(body, apis);
+                        }
+                        continue;
+                    }
+                }
+
                 const apiDef = this.extractApiDefinition(name, decl);
                 if (apiDef) {
                     apis[name] = { ...(apis[name] || {}), ...apiDef };
@@ -274,6 +262,68 @@ export class IdeApiDeclarationGenerator {
     };
 }
 
+    /**
+     * 从 Module Block 中提取声明
+     */
+    private extractFromModuleBlock(body: any, apis: Record<string, ApiDefinition>): void {
+        // 按名称分组收集所有声明（以处理函数重载）
+        const declarationsByName = new Map<string, Node[]>();
+
+        for (const stmt of body.getStatements()) {
+            let apiName: string | undefined;
+            let declaration: Node | undefined;
+
+            if (Node.isVariableStatement(stmt)) {
+                const decl = stmt.getDeclarations()[0];
+                apiName = decl?.getName();
+                declaration = decl;
+            } else if (Node.isFunctionDeclaration(stmt) ||
+                       Node.isClassDeclaration(stmt) ||
+                       Node.isInterfaceDeclaration(stmt) ||
+                       Node.isEnumDeclaration(stmt) ||
+                       Node.isTypeAliasDeclaration(stmt) ||
+                       Node.isModuleDeclaration(stmt)) {
+                apiName = (stmt as any).getName && (stmt as any).getName();
+                declaration = stmt;
+            }
+
+            if (apiName && declaration) {
+                if (!declarationsByName.has(apiName)) {
+                    declarationsByName.set(apiName, []);
+                }
+                declarationsByName.get(apiName)!.push(declaration);
+            }
+        }
+
+        // 处理每个API名称的所有声明
+        for (const [apiName, declarations] of declarationsByName) {
+            // 如果有多个函数声明，说明是函数重载
+            if (declarations.length > 1 && declarations.every(d => Node.isFunctionDeclaration(d))) {
+                // 创建带有多个签名的函数定义
+                const signatures = declarations.map(d => this.extractFunctionSignature(d));
+                apis[apiName] = {
+                    name: apiName,
+                    kind: 'function',
+                    signatures: signatures  // 存储所有重载
+                } as any;
+            } else {
+                // 单个声明，正常处理
+                const apiDef = this.extractApiDefinition(apiName, declarations[0]);
+                if (apiDef) {
+                    // 如果已存在，需要合并（特别是 namespace）
+                    if (apis[apiName] && apiDef.kind === 'namespace' && apis[apiName].kind === 'namespace') {
+                        // 合并 namespace
+                        apis[apiName].namespace = {
+                            ...(apis[apiName].namespace || {}),
+                            ...(apiDef.namespace || {})
+                        };
+                    } else {
+                        apis[apiName] = { ...(apis[apiName] || {}), ...apiDef };
+                    }
+                }
+            }
+        }
+    }
 
     /**
      * 提取 API 定义
@@ -384,22 +434,8 @@ export class IdeApiDeclarationGenerator {
             const body = declaration.getBody();
 
             if (Node.isModuleBlock(body)) {
-                for (const statement of body.getStatements()) {
-                    // Check if statement has export keyword
-                    const hasExportKeyword = statement.getCombinedModifierFlags() !== undefined;
-                    if (hasExportKeyword) {
-                        const exportName = Node.isVariableStatement(statement)
-                            ? statement.getDeclarations()[0]?.getName()
-                            : (statement as any).getName?.();
-
-                        if (exportName) {
-                            const def = this.extractApiDefinition(exportName, statement as any);
-                            if (def) {
-                                namespace[exportName] = def;
-                            }
-                        }
-                    }
-                }
+                // 使用 extractFromModuleBlock 来处理重载
+                this.extractFromModuleBlock(body, namespace);
             }
 
             return {
@@ -562,10 +598,13 @@ private extractFunctionSignature(node: Node): FunctionSignature {
 }
 async function main() {
     const generator = new IdeApiDeclarationGenerator();
-    // const modulePath = `/workdir/types/plugin/src/`;
-    const ideDeclaration = await generator.generateDeclaration();
-    const ideApiPath = `./out1.json`;
+    // Use local plugin directory
+    const pluginPath = path.join(__dirname, 'plugin');
+    const ideDeclaration = await generator.generateDeclaration(pluginPath);
+    const ideApiPath = `./ide-api-output-v3.json`;
     await generator.saveDeclaration(ideDeclaration, ideApiPath);
+    console.log(`✅ IDE API 定义已生成: ${ideApiPath}`);
+    console.log(`📊 共提取 ${Object.keys(ideDeclaration.apis).length} 个 API`);
 }
 
 main()

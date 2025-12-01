@@ -29,6 +29,9 @@ export interface UsedApiInfo {
     // 参数数量
     parameterCount?: number;
 
+    // 使用次数
+    usageCount?: number;
+
     // 使用位置
     locations: Array<{
         file: string;
@@ -541,32 +544,6 @@ export class PluginApiUsageExtractor {
         return chain;
     }
 
-    /**
-     * 获取动态属性访问链 (ElementAccessExpression)
-     * 例如: theia.commands['registerCommand'] 或 window[prop]
-     */
-    private getElementAccessChain(expr: Node): { identifiers: string[], hasDynamic: boolean } {
-        const identifiers: string[] = [];
-        let current: Node | undefined = expr;
-        let hasDynamic = false;
-
-        while (current) {
-            if (Node.isElementAccessExpression(current)) {
-                hasDynamic = true;
-                current = current.getExpression();
-            } else if (Node.isPropertyAccessExpression(current)) {
-                identifiers.unshift(current.getName());
-                current = current.getExpression();
-            } else if (Node.isIdentifier(current)) {
-                identifiers.unshift(current.getText());
-                break;
-            } else {
-                break;
-            }
-        }
-
-        return { identifiers, hasDynamic };
-    }
 
     /**
      * 解析完整的访问链,支持点访问和动态访问的混合
@@ -816,13 +793,14 @@ export class PluginApiUsageExtractor {
 
 async function main() {
     const extractor = new PluginApiUsageExtractor();
-    const pluginPath = '/workdir/utils/baosky-plugin-sample';
+    const pluginPath = __dirname; // Use current directory
     const usage = await extractor.extractUsage(pluginPath);
-    const outputPath = './pluginApi.json';
+    const outputPath = './plugin-api-usage.json';
     await extractor.saveUsage(usage, outputPath);
 
-    console.log('API 使用提取完成！');
-    console.log(`总共发现 ${usage.usedApis.length} 个 API 使用`);
+    console.log('✅ API 使用提取完成！');
+    console.log(`📊 总共发现 ${usage.usedApis.length} 个 API 使用`);
+    console.log(`📁 输出文件: ${outputPath}`);
 }
 
 main();

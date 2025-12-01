@@ -81,14 +81,9 @@
     "test": "jest"
   },
   "devDependencies": {
-    "@baosky/plugin": "alpha",
     "typescript": "5.7.3",
-    "@baosky/plugin-cli": "alpha",
-    "@eslint/js": "^9.13.0",
-    "@stylistic/eslint-plugin": "^2.9.0",
     "@types/node": "^22",
-    "@types/vscode": "^1.100.0",
-    "eslint": "^9.13.0",
-    "typescript-eslint": "^8.26.0"
+    "ts-morph": "^24.0.0",
+    "ts-node": "^10.9.2"
   }
 }
