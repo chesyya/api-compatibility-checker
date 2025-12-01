@@ -1,0 +1,9 @@
+{
+  "name": "test-plugin-edge",
+  "version": "1.0.0",
+  "description": "Edge case plugin testing special API patterns",
+  "main": "extension.ts",
+  "engines": {
+    "baosky": "^1.0.0"
+  }
+}

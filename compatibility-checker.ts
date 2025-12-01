@@ -297,17 +297,55 @@ class CompatibilityChecker {
         v1Def: any,
         v2Def: any
     ): boolean {
-        // 获取构造函数签名
-        const v1Constructor = (v1Def as ApiDefinition).constructors?.[0];
-        const v2Constructor = (v2Def as ApiDefinition).constructors?.[0];
+        // 获取所有构造函数重载
+        const v1Constructors = (v1Def as ApiDefinition).constructors || [];
+        const v2Constructors = (v2Def as ApiDefinition).constructors || [];
 
-        if (!v1Constructor || !v2Constructor) {
+        if (v1Constructors.length === 0 || v2Constructors.length === 0) {
             console.log(`    ⚠️  无法获取构造函数签名`);
             return true;
         }
 
+        const paramCount = usage.parameterCount || 0;
+
+        // 在 v1 中找到匹配参数数量的构造函数
+        const v1MatchingCtor = v1Constructors.find(ctor => {
+            const required = ctor.parameters.filter(p => !p.optional).length;
+            const total = ctor.parameters.length;
+            return paramCount >= required && paramCount <= total;
+        });
+
+        if (!v1MatchingCtor) {
+            console.log(`    ⚠️  在 V1 中未找到匹配 ${paramCount} 个参数的构造函数重载`);
+            return true;
+        }
+
+        // 在 v2 中找到匹配参数数量的构造函数
+        const v2MatchingCtor = v2Constructors.find(ctor => {
+            const required = ctor.parameters.filter(p => !p.optional).length;
+            const total = ctor.parameters.length;
+            return paramCount >= required && paramCount <= total;
+        });
+
+        if (!v2MatchingCtor) {
+            // V2 中没有匹配的构造函数，不兼容
+            console.log(`    ❌ V2 中没有接受 ${paramCount} 个参数的构造函数重载`);
+            this.reportError(
+                usage,
+                '构造函数重载缺失',
+                `V2 中没有接受 ${paramCount} 个参数的构造函数重载`,
+                v1MatchingCtor,
+                v2Constructors[0]
+            );
+            return false;
+        }
+
+        console.log(`    📝 V1 匹配重载: ${this.formatParameters(v1MatchingCtor.parameters)}`);
+        console.log(`    📝 V2 匹配重载: ${this.formatParameters(v2MatchingCtor.parameters)}`);
+        console.log(`    📝 实际传递: ${paramCount} 个参数`);
+
         // 检查参数兼容性
-        return this.checkParametersCompatibility(usage, v1Constructor, v2Constructor);
+        return this.checkParametersCompatibility(usage, v1MatchingCtor, v2MatchingCtor);
     }
 
     /**

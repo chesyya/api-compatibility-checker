@@ -1,0 +1,9 @@
+{
+  "name": "test-plugin-basic",
+  "version": "1.0.0",
+  "description": "Basic plugin testing common APIs",
+  "main": "extension.js",
+  "engines": {
+    "baosky": "^1.0.0"
+  }
+}

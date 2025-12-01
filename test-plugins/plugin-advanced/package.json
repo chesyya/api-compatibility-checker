@@ -1,0 +1,9 @@
+{
+  "name": "test-plugin-advanced",
+  "version": "1.0.0",
+  "description": "Advanced plugin testing complex APIs",
+  "main": "extension.js",
+  "engines": {
+    "baosky": "^1.0.0"
+  }
+}

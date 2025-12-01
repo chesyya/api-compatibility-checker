@@ -1,0 +1,172 @@
+{
+  "pluginId": "test-plugin-basic",
+  "pluginVersion": "1.0.0",
+  "usedApis": [
+    {
+      "apiName": "commands",
+      "usageType": "call",
+      "memberPath": [
+        "registerCommand"
+      ],
+      "fullPath": [
+        "commands",
+        "registerCommand"
+      ],
+      "parameterCount": 2,
+      "usageCount": 2,
+      "locations": [
+        {
+          "file": "src/extension.js",
+          "line": 12
+        },
+        {
+          "file": "src/extension.js",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "apiName": "window",
+      "usageType": "call",
+      "memberPath": [
+        "showInformationMessage"
+      ],
+      "fullPath": [
+        "window",
+        "showInformationMessage"
+      ],
+      "parameterCount": 1,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/extension.js",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "apiName": "window",
+      "usageType": "call",
+      "memberPath": [
+        "showWarningMessage"
+      ],
+      "fullPath": [
+        "window",
+        "showWarningMessage"
+      ],
+      "parameterCount": 1,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/extension.js",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "apiName": "workspace",
+      "usageType": "call",
+      "memberPath": [
+        "getConfiguration"
+      ],
+      "fullPath": [
+        "workspace",
+        "getConfiguration"
+      ],
+      "parameterCount": 1,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/extension.js",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "apiName": "Uri",
+      "usageType": "call",
+      "memberPath": [
+        "file"
+      ],
+      "fullPath": [
+        "Uri",
+        "file"
+      ],
+      "parameterCount": 1,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/extension.js",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "apiName": "Position",
+      "usageType": "construct",
+      "memberPath": [],
+      "fullPath": [
+        "Position"
+      ],
+      "parameterCount": 2,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/extension.js",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "apiName": "Range",
+      "usageType": "construct",
+      "memberPath": [],
+      "fullPath": [
+        "Range"
+      ],
+      "parameterCount": 2,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/extension.js",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "apiName": "Disposable",
+      "usageType": "construct",
+      "memberPath": [],
+      "fullPath": [
+        "Disposable"
+      ],
+      "parameterCount": 1,
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/extension.js",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "apiName": "window",
+      "usageType": "property",
+      "memberPath": [
+        "activeTextEditor"
+      ],
+      "fullPath": [
+        "window",
+        "activeTextEditor"
+      ],
+      "usageCount": 1,
+      "locations": [
+        {
+          "file": "src/extension.js",
+          "line": 25
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2025-12-01T15:48:39.407Z"
+}
